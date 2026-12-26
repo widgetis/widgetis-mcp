@@ -1,36 +1,72 @@
 # Widgetis MCP: віджети магазину на Хорошоп через AI-агента
 
-[Widgetis](https://widgetis.com/?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) робить готові віджети для інтернет-магазинів на Хорошоп (Horoshop): смугу «до безкоштовної доставки залишилось N грн», рекомендації в кошику, акцію 1+1=3, таймери, попапи, значки довіри та інші. Цей MCP-сервер дає AI-агенту (Claude Code, Cursor, VS Code або інший MCP-клієнт з HTTP-транспортом) ті самі дії, що власник магазину робить у кабінеті Widgetis: увімкнути віджет, змінити поріг, колір чи текст.
+[Widgetis](https://widgetis.com/?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) робить готові віджети для інтернет-магазинів на Хорошоп (Horoshop): смугу «до безкоштовної доставки залишилось N грн», рекомендації в кошику, акцію 1+1=3, таймери, попапи, значки довіри та інші. Цей MCP-сервер дає AI-агенту (ChatGPT, Claude.ai, Claude Code, Cursor, VS Code або інший MCP-клієнт з HTTP-транспортом) дії власника магазину з кабінету Widgetis: увімкнути віджет, змінити колір, текст чи поріг.
 
 *English version below.*
 
 ```
-Ви: «Постав поріг безкоштовної доставки 1500 грн і зміни текст смуги»
+Ви: «Увімкни смугу безкоштовної доставки і зроби її зеленою»
 Агент ──▶ agents.widgetis.com/mcp ──▶ кабінет Widgetis ──▶ віджет на сайті оновлено
 ```
 
+Адреса сервера одна для всіх клієнтів: `https://agents.widgetis.com/mcp`. Нічого встановлювати не треба, сервер працює у нас.
+
+| Клієнт | Як увійти |
+| --- | --- |
+| ChatGPT і Claude.ai у браузері | акаунтом Widgetis, ключ не потрібен |
+| Claude Code, Cursor, VS Code та інші | ключем `wgt_site_` з кабінету |
+
 ## Що вміє
 
-| Інструмент | Що робить |
-| --- | --- |
-| `get_my_site` | Ваш магазин: домен, чи стоїть скрипт Widgetis на сторінках, які віджети є |
-| `describe_widget` | Як працює віджет і які налаштування та тексти можна змінити |
-| `get_widget` | Поточний стан віджета: увімкнений чи ні, налаштування, тексти |
-| `enable_widget` | Увімкнути віджет на сайті |
-| `disable_widget` | Вимкнути віджет (налаштування зберігаються) |
-| `update_widget_config` | Змінити налаштування: поріг, кольори, позицію, умови показу |
-| `set_widget_translations` | Змінити тексти віджета для однієї мови (ua, ru, en) |
+| Інструмент | Дія | Що робить |
+| --- | --- | --- |
+| `get_my_site` | читає | Ваш магазин: домен, чи стоїть скрипт Widgetis на сторінках, які віджети є |
+| `describe_widget` | читає | Як працює віджет і які налаштування та тексти можна змінити |
+| `get_widget` | читає | Поточний стан віджета: увімкнений чи ні, налаштування, тексти |
+| `enable_widget` | змінює | Увімкнути віджет на сайті |
+| `disable_widget` | змінює | Вимкнути віджет (налаштування зберігаються) |
+| `update_widget_config` | змінює | Змінити налаштування: кольори, поріг, позицію, умови показу |
+| `set_widget_translations` | змінює | Змінити тексти віджета для однієї мови (ua, ru, en) |
 
-Кожна зміна перевіряється за схемою віджета ще до збереження. Агент не може записати поле, якого немає, або значення поза межами.
+Кожна зміна перевіряється за схемою віджета ще до збереження. Агент не може записати поле, якого немає, або значення поза межами. Покупці бачать зміну зазвичай протягом хвилини.
+
+## Що можна змінити на якому тарифі
+
+| Тариф | Що змінює агент |
+| --- | --- |
+| Free | Кольори й тексти віджетів, а в деяких ще головне число: мінімальну суму замовлення, день доставки |
+| Pro і Max | Усе, що власник змінює в кабінеті: також суму безкоштовної доставки, форму, шрифт, місце на сторінці, умови показу |
+
+Скільки віджетів увімкнено одночасно, задає тариф. На Free суму безкоштовної доставки Ви змінюєте самі в кабінеті. Попапи, передоплату і SMS-підтвердження через агента не налаштувати, з ними допоможе [підтримка](https://t.me/widgetis).
 
 ## Як підключити
 
-1. Зареєструйтесь на [widgetis.com](https://widgetis.com/?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) і додайте свій магазин на Хорошоп.
-2. У кабінеті відкрийте сторінку віджетів, картка **«Ключ для AI-агента»**, кнопка **«Створити ключ»**. Ключ доступний на всіх тарифах, і на безкоштовному Free теж.
+Спочатку зареєструйтесь на [widgetis.com](https://widgetis.com/?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) і додайте свій магазин на Хорошоп.
 
-   ![Картка «Ключ для AI-агента» в кабінеті Widgetis з кнопкою «Створити ключ»](docs/images/agent-key-create.png)
+### ChatGPT
 
-3. Скопіюйте ключ одразу: кабінет показує його один раз. Ключ починається з `wgt_site_` і діє 90 днів. Поруч готові команда для Claude Code і налаштування для Cursor, кнопка «Скопіювати» бере їх разом із ключем.
+1. Відкрийте [chatgpt.com/plugins](https://chatgpt.com/plugins), натисніть **Add**, потім **Add custom MCP server**.
+2. Name: **Widgetis**. Connection: **Server URL**, адреса `https://agents.widgetis.com/mcp`. Authentication: **OAuth**.
+3. Поставте галочку **I understand and want to continue** і натисніть **Create as a plugin**.
+4. Натисніть **Connect Widgetis**, увійдіть в акаунт Widgetis, оберіть магазин і натисніть **«Дозволити»**.
+
+Немає пункту «Add custom MCP server»? Ваш тариф ChatGPT або адміністратор робочого простору не дозволяє власні підключення. Тоді підключіть Claude.ai.
+
+### Claude.ai
+
+1. Відкрийте [claude.ai/settings/connectors](https://claude.ai/settings/connectors), натисніть **Add**, потім **Add custom connector**.
+2. Назва: **Widgetis**, адреса `https://agents.widgetis.com/mcp`.
+3. Натисніть **Connect**, оберіть магазин і натисніть **«Дозволити»**.
+
+Адресу вставляйте точно: зайва крапка чи пробіл у кінці ламає підключення. Покроково: [Як підключити ChatGPT і Claude до магазину на Хорошоп](https://widgetis.com/blog/pidklyuchyty-chatgpt-claude-do-horoshop?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo).
+
+### Claude Code, Cursor, VS Code: створіть ключ
+
+1. У кабінеті відкрийте сторінку віджетів, картка **«Ключ для AI-агента»**, кнопка **«Створити ключ»**. Ключ доступний на всіх тарифах, і на безкоштовному Free теж.
+
+   ![Картка «Ключ для AI-агента» в кабінеті Widgetis: адреса сервера для ChatGPT і Claude.ai та кнопка «Створити ключ»](docs/images/agent-key-create.png)
+
+2. Скопіюйте ключ одразу: кабінет показує його один раз. Ключ починається з `wgt_site_` і діє 90 днів. Поруч готові команда для Claude Code і налаштування для Cursor, кнопка «Скопіювати» бере їх разом із ключем.
 
    ![Створений ключ: команда для Claude Code і налаштування для Cursor](docs/images/agent-key-issued.png)
 
@@ -40,7 +76,7 @@
 
    </details>
 
-4. Додайте сервер у свій клієнт.
+3. Додайте сервер у свій клієнт.
 
 **Claude Code**
 
@@ -77,19 +113,22 @@ claude mcp add --scope user --transport http widgetis https://agents.widgetis.co
 }
 ```
 
-Нічого встановлювати не треба: сервер працює у нас. Покрокова інструкція зі скріншотами: [AI-агент для віджетів Хорошоп](https://widgetis.com/blog/ai-agent-dlya-vidzhetiv-horoshop?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo).
+Покрокова інструкція: [AI-агент для віджетів Хорошоп](https://widgetis.com/blog/ai-agent-dlya-vidzhetiv-horoshop?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo).
 
 ## Приклади запитів агенту
 
 - «Які віджети зараз увімкнені на моєму сайті?»
-- «Увімкни смугу безкоштовної доставки від 2000 грн, колір зелений»
-- «Зміни текст попапу на "Знижка 10% на перше замовлення" для української та російської версій»
+- «Увімкни смугу безкоштовної доставки, колір зелений»
+- «Постав поріг безкоштовної доставки 2000 грн» (Pro і Max)
+- «Зміни текст липкої кнопки на "Купити зараз" для української та російської версій»
 - «Вимкни таймер акції, акція закінчилась»
 
 ## Безпека
 
-- Ключ діє лише для одного магазину: агент міняє будь-які налаштування й тексти віджетів цього магазину на будь-якому тарифі, і на Free теж. Скільки віджетів увімкнено одночасно, задає тариф.
-- Ключ можна відкликати в кабінеті будь-коли, він перестає працювати одразу.
+- Ключ або підключення діє лише для одного магазину. Інші магазини, тариф, оплата й пошта акаунта для агента закриті.
+- Інструменти позначено як «читає» або «змінює», тому ChatGPT і Claude.ai питають Вашу згоду перед зміною.
+- Підключення ChatGPT і Claude.ai видно в кабінеті серед ключів. Ключ або підключення можна відкликати будь-коли, доступ зникає одразу.
+- На одному магазині до 5 активних ключів разом із підключеннями.
 - Сервер не зберігає ключ: кожен запит несе свій ключ і йде лише до API Widgetis.
 - Ліміти: 120 запитів на хвилину з одного ключа; після 10 невірних ключів адреса блокується на 10 хвилин.
 
@@ -106,20 +145,34 @@ claude mcp add --scope user --transport http widgetis https://agents.widgetis.co
 
 **Widgetis MCP server** lets an AI agent manage the widgets of an online store on [Horoshop](https://horoshop.ua), a Ukrainian e-commerce platform. [Widgetis](https://widgetis.com/?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) provides ready-made store widgets: a free-shipping progress bar, cart recommendations, a 1+1=3 promotion, countdown timers, popups, trust badges and more.
 
-The server is hosted at `https://agents.widgetis.com/mcp` (streamable HTTP). It exposes seven tools: `get_my_site`, `describe_widget`, `get_widget`, `enable_widget`, `disable_widget`, `update_widget_config`, `set_widget_translations`. Every write is validated against the widget's JSON Schema before it is saved.
+The server is hosted at `https://agents.widgetis.com/mcp` (streamable HTTP). It exposes seven tools. Read-only: `get_my_site`, `describe_widget`, `get_widget`. Writing: `enable_widget`, `disable_widget`, `update_widget_config`, `set_widget_translations`. Every write is validated against the widget's JSON Schema before it is saved.
 
-**Connect:** create a key in the Widgetis cabinet (widgets page, card «Ключ для AI-агента», button «Створити ключ», every plan including Free). The key is shown once, next to a ready command for Claude Code and a config for Cursor:
+### Connect ChatGPT or Claude.ai (OAuth, no key)
+
+- **ChatGPT:** [chatgpt.com/plugins](https://chatgpt.com/plugins) → **Add** → **Add custom MCP server**, Server URL `https://agents.widgetis.com/mcp`, authentication **OAuth**. If the item is missing, your ChatGPT plan or workspace admin does not allow custom servers.
+- **Claude.ai:** [claude.ai/settings/connectors](https://claude.ai/settings/connectors) → **Add** → **Add custom connector**, the same URL, then **Connect**.
+
+Sign in to Widgetis, pick one store and press «Дозволити» (Allow). Paste the URL exactly: a trailing dot or space breaks the connection.
+
+### Connect Claude Code, Cursor or VS Code (key)
+
+Create a key in the Widgetis cabinet: widgets page, card «Ключ для AI-агента», button «Створити ключ», on every plan including Free. The key is shown once and works for 90 days. Next to it are a ready command for Claude Code and a config for Cursor:
 
 ![The issued key with the Claude Code command and the Cursor config](docs/images/agent-key-issued.png)
-
-Then:
 
 ```bash
 claude mcp add --scope user --transport http widgetis https://agents.widgetis.com/mcp \
   --header "Authorization: Bearer wgt_site_YOUR_KEY"
 ```
 
-A key works for one store only and changes any setting or text of that store's widgets on every plan, Free included; the plan sets how many widgets are on at once. It can be revoked at any time. The server keeps no credentials.
+### What the agent can change
+
+| Plan | Fields |
+| --- | --- |
+| Free | Colours and texts, plus the key number of some widgets (minimum order sum, delivery day) |
+| Pro and Max | Everything the owner edits in the cabinet: also the free-shipping sum, form, font, position, display rules |
+
+The plan also sets how many widgets are on at once. Popups, prepayment and SMS confirmation are not available to the agent. A key or a connection works for one store only and can be revoked in the cabinet at any time. The server keeps no credentials.
 
 The cabinet, the widgets and the support are in Ukrainian. Questions: hello@widgetis.com or [Telegram @widgetis](https://t.me/widgetis).
 
