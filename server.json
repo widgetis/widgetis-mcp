@@ -3,8 +3,17 @@
   "name": "com.widgetis/widgetis",
   "title": "Widgetis",
   "description": "Manage Widgetis widgets of a Horoshop online store: switch on, set thresholds, colours, texts.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "websiteUrl": "https://widgetis.com/?utm_source=mcp_registry&utm_medium=referral&utm_campaign=mcp-repo",
+  "icons": [
+    {
+      "src": "https://widgetis.com/logo-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/widgetis/widgetis-mcp",
     "source": "github"
