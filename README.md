@@ -16,6 +16,23 @@
 | ChatGPT і Claude.ai у браузері | акаунтом Widgetis, ключ не потрібен |
 | Claude Code, Cursor, VS Code та інші | ключем `wgt_site_` з кабінету |
 
+## Які віджети є
+
+| Віджет | Що бачить покупець |
+| --- | --- |
+| [Безкоштовна доставка](https://widgetis.com/widgets/cart-goal?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | «До безкоштовної доставки залишилось N грн» у кошику |
+| [Рекомендації в кошику](https://widgetis.com/widgets/cart-recommender?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | супутні товари, які можна додати одним натисканням |
+| [Дата доставки](https://widgetis.com/widgets/delivery-date?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | орієнтовний день доставки на картці товару |
+| [Акція 1+1=3](https://widgetis.com/widgets/one-plus-one?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | найдешевший із трьох товарів за 1 грн |
+| [Передоплата Monobank і LiqPay](https://widgetis.com/widgets/mono-prepay?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | накладений платіж з частковою передоплатою |
+| [Липка кнопка «Купити»](https://widgetis.com/widgets/sticky-buy-button?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | кнопка лишається на екрані телефона |
+| [Попапи](https://widgetis.com/widgets/popups?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | купон, таймер або нагадування про кошик у вікні |
+| [Фото-відео відгуки](https://widgetis.com/widgets/photo-video-reviews?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | фото покупців під товаром |
+
+Усі віджети: [widgetis.com/widgets](https://widgetis.com/widgets?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo). Подивитися їх на своєму магазині без реєстрації: [widgetis.com/free-demo](https://widgetis.com/free-demo?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo).
+
+Widgetis працює лише з магазинами на Хорошоп і не є частиною цієї платформи. Один віджет безкоштовний назавжди.
+
 ## Що вміє
 
 | Інструмент | Дія | Що робить |
@@ -146,6 +163,23 @@ claude mcp add --scope user --transport http widgetis https://agents.widgetis.co
 **Widgetis MCP server** lets an AI agent manage the widgets of an online store on [Horoshop](https://horoshop.ua), a Ukrainian e-commerce platform. [Widgetis](https://widgetis.com/?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) provides ready-made store widgets: a free-shipping progress bar, cart recommendations, a 1+1=3 promotion, countdown timers, popups, trust badges and more.
 
 The server is hosted at `https://agents.widgetis.com/mcp` (streamable HTTP). It exposes seven tools. Read-only: `get_my_site`, `describe_widget`, `get_widget`. Writing: `enable_widget`, `disable_widget`, `update_widget_config`, `set_widget_translations`. Every write is validated against the widget's JSON Schema before it is saved.
+
+### Widgets for Horoshop stores
+
+| Widget | What the shopper sees |
+| --- | --- |
+| [Free Shipping Goal](https://widgetis.com/widgets/cart-goal?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | how much is left to free shipping, in the cart |
+| [Cart recommendations](https://widgetis.com/widgets/cart-recommender?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | related products to add with one tap |
+| [Delivery Date](https://widgetis.com/widgets/delivery-date?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | the estimated delivery day on the product page |
+| [1+1=3 Deal](https://widgetis.com/widgets/one-plus-one?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | the cheapest of three products for 1 UAH |
+| [Monobank and LiqPay prepayment](https://widgetis.com/widgets/mono-prepay?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | cash on delivery with a partial prepayment |
+| [Sticky Buy Button](https://widgetis.com/widgets/sticky-buy-button?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | the buy button stays on the phone screen |
+| [Popups](https://widgetis.com/widgets/popups?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | a coupon, a timer or a cart reminder in a window |
+| [Photo & Video Reviews](https://widgetis.com/widgets/photo-video-reviews?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo) | buyer photos under the product |
+
+All widgets: [widgetis.com/widgets](https://widgetis.com/widgets?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo). See them on your own store without sign-up: [widgetis.com/free-demo](https://widgetis.com/free-demo?utm_source=github&utm_medium=referral&utm_campaign=mcp-repo).
+
+Widgetis works only with stores on Horoshop and is not part of the platform. One widget is free forever.
 
 ### Connect ChatGPT or Claude.ai (OAuth, no key)
 

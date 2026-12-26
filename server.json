@@ -3,7 +3,7 @@
   "name": "com.widgetis/widgetis",
   "title": "Widgetis",
   "description": "Manage Widgetis widgets of a Horoshop online store: switch on, set thresholds, colours, texts.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://widgetis.com/?utm_source=mcp_registry&utm_medium=referral&utm_campaign=mcp-repo",
   "repository": {
     "url": "https://github.com/widgetis/widgetis-mcp",
@@ -16,8 +16,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer wgt_site_ key from the Widgetis cabinet (widgets page, «Ключ для AI-агента»)",
-          "isRequired": true,
+          "description": "Optional. Bearer wgt_site_ key from the Widgetis cabinet (widgets page, «Ключ для AI-агента»). Without it the client signs in with OAuth.",
+          "isRequired": false,
           "isSecret": true
         }
       ]
