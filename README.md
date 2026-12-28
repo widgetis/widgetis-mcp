@@ -47,14 +47,11 @@ Widgetis працює лише з магазинами на Хорошоп і н
 
 Кожна зміна перевіряється за схемою віджета ще до збереження. Агент не може записати поле, якого немає, або значення поза межами. Покупці бачать зміну зазвичай протягом хвилини.
 
-## Що можна змінити на якому тарифі
+## Що можна змінити
 
-| Тариф | Що змінює агент |
-| --- | --- |
-| Free | Кольори й тексти віджетів, а в деяких ще головне число: мінімальну суму замовлення, день доставки |
-| Pro і Max | Усе, що власник змінює в кабінеті: також суму безкоштовної доставки, форму, шрифт, місце на сторінці, умови показу |
+Усі налаштування віджетів на кожному тарифі, на безкоштовному Free теж: кольори, тексти, суми, форму, шрифт, місце на сторінці, умови показу. Тариф задає, які віджети працюють і скільки їх увімкнено одночасно.
 
-Скільки віджетів увімкнено одночасно, задає тариф. На Free суму безкоштовної доставки Ви змінюєте самі в кабінеті. Попапи, передоплату і SMS-підтвердження через агента не налаштувати, з ними допоможе [підтримка](https://t.me/widgetis).
+Службові адреси й ключі Widgetis агент не змінює. Відсоток бонусів обмежено 30 (в акційні дні 50), купон за замовлення 10 000 грн, щоб помилка в цифрі не коштувала магазину грошей.
 
 ## Як підключити
 
@@ -136,7 +133,7 @@ claude mcp add --scope user --transport http widgetis https://agents.widgetis.co
 
 - «Які віджети зараз увімкнені на моєму сайті?»
 - «Увімкни смугу безкоштовної доставки, колір зелений»
-- «Постав поріг безкоштовної доставки 2000 грн» (Pro і Max)
+- «Постав поріг безкоштовної доставки 2000 грн»
 - «Зміни текст липкої кнопки на "Купити зараз" для української та російської версій»
 - «Вимкни таймер акції, акція закінчилась»
 
@@ -201,12 +198,7 @@ claude mcp add --scope user --transport http widgetis https://agents.widgetis.co
 
 ### What the agent can change
 
-| Plan | Fields |
-| --- | --- |
-| Free | Colours and texts, plus the key number of some widgets (minimum order sum, delivery day) |
-| Pro and Max | Everything the owner edits in the cabinet: also the free-shipping sum, form, font, position, display rules |
-
-The plan also sets how many widgets are on at once. Popups, prepayment and SMS confirmation are not available to the agent. A key or a connection works for one store only and can be revoked in the cabinet at any time. The server keeps no credentials.
+Every setting of the widgets on every plan, Free included: colours, texts, sums, form, font, position, display rules. The plan sets which widgets run and how many are on at once. Only the service addresses and keys of Widgetis stay closed. A bonus percent stops at 30 (50 on promo days) and an order coupon at 10,000 UAH. A key or a connection works for one store only and can be revoked in the cabinet at any time. The server keeps no credentials.
 
 The cabinet, the widgets and the support are in Ukrainian. Questions: hello@widgetis.com or [Telegram @widgetis](https://t.me/widgetis).
 
