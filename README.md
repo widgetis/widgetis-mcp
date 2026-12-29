@@ -76,7 +76,7 @@ Widgetis працює лише з магазинами на Хорошоп і н
 
 ### Claude Code, Cursor, VS Code: створіть ключ
 
-1. У кабінеті відкрийте сторінку віджетів, картка **«Ключ для AI-агента»**, кнопка **«Створити ключ»**. Ключ доступний на всіх тарифах, і на безкоштовному Free теж.
+1. У кабінеті відкрийте **«Конфігуратор»** (на телефоні «Конфіг» унизу), потім **«Інструменти»** і **«Ключ для ШІ-агента»**. Розгорніть картку **«Ключ для AI-агента»** і натисніть **«Створити ключ»**. Ключ доступний на всіх тарифах, і на безкоштовному Free теж.
 
    ![Картка «Ключ для AI-агента» в кабінеті Widgetis: адреса сервера для ChatGPT і Claude.ai та кнопка «Створити ключ»](docs/images/agent-key-create.png)
 
@@ -187,7 +187,7 @@ Sign in to Widgetis, pick one store and press «Дозволити» (Allow). Pa
 
 ### Connect Claude Code, Cursor or VS Code (key)
 
-Create a key in the Widgetis cabinet: widgets page, card «Ключ для AI-агента», button «Створити ключ», on every plan including Free. The key is shown once and works for 90 days. Next to it are a ready command for Claude Code and a config for Cursor:
+Create a key in the Widgetis cabinet: «Конфігуратор» → «Інструменти» → «Ключ для ШІ-агента», open the card «Ключ для AI-агента» and press «Створити ключ». It works on every plan, Free included. The key is shown once and works for 90 days. Next to it are a ready command for Claude Code and a config for Cursor:
 
 ![The issued key with the Claude Code command and the Cursor config](docs/images/agent-key-issued.png)
 
